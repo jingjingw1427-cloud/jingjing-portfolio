@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jingjing's Portfolio</title>
+<meta name="description" content="Jingjing 的个人作品集：AI 视频生成作品。一卷可以往下拉的胶片。">
+<meta name="theme-color" content="#E8E6E1">
+<link rel="stylesheet" href="styles.css?v=20261210-7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230E0E11'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23FF2E63' stroke-width='3' stroke-dasharray='4 4'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- 阅读进度：随时知道滑到第几页 -->
+<div class="pagebar" id="pagebar" aria-hidden="true"><i></i></div>
+
+<!-- ═══════════ 顶栏 ═══════════ -->
+<header class="topbar">
+  <div class="topbar__left">
+    <button class="sound" id="soundBtn" type="button" aria-label="声音开关" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="sound__horn" d="M4.2 9.4h3.4L12 5.6v12.8l-4.4-3.8H4.2z"/>
+        <path class="sound__wave" d="M15.4 9.3a3.9 3.9 0 0 1 0 5.4"/>
+        <path class="sound__wave" d="M17.9 6.9a7.3 7.3 0 0 1 0 10.2"/>
+      </svg>
+    </button>
+
+    <a class="mark" href="#home">
+      <svg class="mark__reel" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="5 5.5" stroke-linecap="round"/>
+        <circle cx="20" cy="20" r="6.5" fill="currentColor"/>
+      </svg>
+      <span class="mark__name">Jingjing</span>
+      <span class="mark__en">PORTFOLIO</span>
+    </a>
+  </div>
+</header>
+
+<!-- ═══════════ 侧边导航（右上角竖排） ═══════════ -->
+<nav class="sidenav" aria-label="主导航">
+  <a href="#home"    data-nav="home">主页</a>
+  <a href="#works"   data-nav="works">作品</a>
+  <a href="#contact" data-nav="contact">联系方式</a>
+</nav>
+
+<main>
+
+<!-- ═══════════ 主页（第 1 页） ═══════════ -->
+<!-- 主页只有一段：标题 + 方向 + 自我介绍 + 两个入口，一屏看完 -->
+<section id="home" class="hero" data-section="home">
+  <div class="hero__grid">
+
+    <div class="hero__copy">
+      <p class="kicker"><i class="kicker__dot"></i>PORTFOLIO · 2026</p>
+
+      <h1 class="hero__title">Jingjing's<br>Portfolio</h1>
+
+      <div class="hero__actions">
+        <a class="btn btn--solid" href="#works">拉片看作品</a>
+        <a class="btn" href="#contact">联系方式</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ 作品 ═══════════ -->
+<!-- 布局照参考图：左边一列方向索引，中间一卷筒状胶片 -->
+<section id="works" class="works" data-section="works">
+
+  <!-- 章节带：和上一页之间的分层线 -->
+  <header class="chapter">
+    <div class="chapter__row">
+      <p class="chapter__no">01</p>
+      <h2 class="chapter__cn">作品</h2>
+      <p class="chapter__en">WORKS</p>
+      <p class="chapter__page">PAGE 02 / 03</p>
+    </div>
+  </header>
+
+  <div class="works__body">
+
+    <!-- 左栏：胶片索引 -->
+    <aside class="filters" aria-label="作品方向">
+      <div class="filters__list" id="filters"><!-- app.js 渲染 --></div>
+    </aside>
+
+    <!-- 当前这一卷：卷筒胶片 -->
+    <div class="stage" id="stage">
+      <p class="stage__head" id="stageHead"></p>
+
+      <div class="reel" id="reel">
+        <div class="reel__window" id="reelWindow">
+          <div class="reel__base" aria-hidden="true"></div>
+          <div class="reel__perfs" id="reelPerfs" aria-hidden="true"></div>
+          <div class="reel__scroll" id="reelScroll">
+            <div class="reel__track" id="reelTrack"></div>
+          </div>
+        </div>
+        <!-- 粉色外沿：贴着卷筒轮廓走 -->
+        <svg class="reel__shell" id="reelShell" aria-hidden="true" focusable="false"></svg>
+        <span class="reel__progress" id="reelProgress" aria-hidden="true"><i></i></span>
+      </div>
+
+      <div class="reel__hint" id="reelHint"></div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ═══════════ 联系方式 ═══════════ -->
+<section id="contact" class="contact" data-section="contact">
+
+  <header class="chapter">
+    <div class="chapter__row">
+      <p class="chapter__no">02</p>
+      <h2 class="chapter__cn">联系方式</h2>
+      <p class="chapter__en">CONTACT</p>
+      <p class="chapter__page">PAGE 03 / 03</p>
+    </div>
+  </header>
+
+  <div class="contact__inner">
+    <ul class="contact__list">
+      <li>
+        <span class="contact__k">邮箱</span>
+        <a class="contact__v" href="mailto:2274463106@qq.com">2274463106@qq.com</a>
+      </li>
+      <li>
+        <span class="contact__k">微信</span>
+        <a class="contact__v" href="#" data-copy="Jing_haha222">Jing_haha222</a>
+      </li>
+      <li>
+        <span class="contact__k">电话</span>
+        <a class="contact__v" href="tel:15365463855">15365463855</a>
+      </li>
+      <li>
+        <span class="contact__k">城市</span>
+        <span class="contact__v contact__v--plain">北京</span>
+      </li>
+      <li>
+        <span class="contact__k">到岗时间</span>
+        <span class="contact__v contact__v--plain">一周内可到岗</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- 散落的胶片盒 -->
+  <div class="contact__scatter" aria-hidden="true">
+    <svg class="cart cart--a" viewBox="0 0 72 54"><use href="#cartridge"/></svg>
+    <svg class="cart cart--b" viewBox="0 0 72 54"><use href="#cartridge"/></svg>
+    <svg class="cart cart--c" viewBox="0 0 72 54"><use href="#cartridge"/></svg>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══════════ 页脚：彩色胶片盒 ═══════════ -->
+<footer class="footer">
+  <div class="footer__strip" id="footerStrip" aria-hidden="true"></div>
+  <div class="footer__base">
+    <p>© <span id="year"></span> Jingjing · Portfolio</p>
+    <p class="footer__note">一卷胶片，慢慢放。</p>
+  </div>
+</footer>
+
+<!-- ═══════════ 灯箱 ═══════════ -->
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lightbox__backdrop" data-close></div>
+  <div class="lightbox__panel" role="dialog" aria-modal="true" aria-label="作品播放">
+    <button class="lightbox__close" data-close aria-label="关闭">✕</button>
+    <button class="lightbox__snd" id="lbSound" type="button" aria-label="声音开关" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4.2 9.4h3.4L12 5.6v12.8l-4.4-3.8H4.2z" fill="currentColor" stroke="none"/>
+        <path class="wave1" d="M15.4 9.3a3.9 3.9 0 0 1 0 5.4"/>
+        <path class="wave2" d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/>
+      </svg>
+    </button>
+    <button class="lightbox__fs" id="lbFull" type="button" aria-label="全屏播放">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>
+      </svg>
+    </button>
+    <div class="lightbox__stage">
+      <video id="lbVideo" playsinline controls preload="metadata"></video>
+      <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="上一个">‹</button>
+      <button class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="下一个">›</button>
+    </div>
+    <div class="lightbox__meta">
+      <p class="lightbox__no" id="lbNo">01</p>
+      <div class="lightbox__text">
+        <h3 id="lbTitle"></h3>
+        <p class="lightbox__sub" id="lbSub"></p>
+        <p class="lightbox__desc" id="lbDesc"></p>
+        <ul class="lightbox__tags" id="lbTags"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 胶片盒图形定义 -->
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+  <defs id="svgDefs">
+    <symbol id="cartridge" viewBox="0 0 72 54">
+      <rect x="4" y="16" width="58" height="34" rx="9" fill="#2A231C"/>
+      <rect x="13" y="23" width="42" height="20" rx="3" fill="currentColor"/>
+      <circle cx="24" cy="11" r="9.5" fill="#2A231C"/>
+      <circle cx="24" cy="11" r="3.2" fill="#6E6055"/>
+      <rect x="58" y="27" width="12" height="7" rx="3.5" fill="#2A231C"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script src="data.js?v=20261210-7"></script>
+<script src="app.js?v=20261210-7"></script>
+</body>
+</html>
